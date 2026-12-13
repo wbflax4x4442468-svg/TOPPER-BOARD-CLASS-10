@@ -1,0 +1,9 @@
+{
+  "name": "TOPPER BOARDS: CLASS 10",
+  "short_name": "TOPPER BOARDS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f4fa",
+  "theme_color": "#101b35",
+  "description": "Class 10 MP Board Learning App"
+}
