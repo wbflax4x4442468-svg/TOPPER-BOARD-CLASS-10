@@ -3,42 +3,425 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<link rel="manifest" href="./manifest.json">
 <title>TOPPER BOARDS: CLASS 10</title>
+
 <style>
-body{margin:0;font-family:Arial;background:#f1f4fa;color:#17233b}
-header{background:#101b35;color:white;padding:28px 18px;border-radius:0 0 22px 22px}
-header h1{font-size:23px;margin:10px 0}
-header p{color:#ffd36b}
-main{padding:18px}
-h2{font-size:19px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:18px;border-radius:15px;box-shadow:0 3px 12px #0001}
-.card b{display:block;margin:10px 0}
-button{background:#2457d6;color:white;border:0;padding:12px;border-radius:10px}
-footer{text-align:center;padding:20px;color:#777}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fb;color:#17233d}
+header{background:#101b35;color:white;padding:20px;text-align:center}
+header h1{margin:5px;color:#f5c64b}
+header p{margin:5px}
+nav{display:flex;overflow-x:auto;background:#172747;padding:10px;gap:8px}
+nav button{white-space:nowrap}
+button{border:0;border-radius:9px;padding:12px 16px;background:#d9a928;color:#101b35;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.container{padding:16px;max-width:1000px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.card{background:white;padding:17px;border-radius:13px;margin:12px 0;box-shadow:0 2px 10px #00000012}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.subject{border-top:4px solid #d9a928;text-align:center}
+.subject button{width:100%;margin-top:8px}
+h2{color:#14264a}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+.teacher{ text-align:center}
+.teacher .avatar{font-size:55px}
+.teacher h3{margin:5px}
+.tag{display:inline-block;background:#fff2c9;padding:5px 9px;border-radius:20px;font-size:12px}
+.question{padding:12px;background:#f4f6fa;border-radius:9px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#69758a}
+.small{font-size:13px;color:#667085}
 </style>
 </head>
+
 <body>
+
 <header>
-<p>MP BOARD SPECIAL</p>
-<h1>TOPPER BOARDS: CLASS 10</h1>
-सीखो आसान भाषा में • बढ़ो सफलता की ओर
+<h1>TOPPER BOARDS</h1>
+<p>CLASS 10 | MP BOARD SPECIAL</p>
+<p>सीखो आसान भाषा में, बढ़ो सफलता की ओर</p>
 </header>
-<main>
+
+<nav>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('subjects')">📚 विषय</button>
+<button onclick="showPage('teachers')">👨‍🏫 AI शिक्षक</button>
+<button onclick="showPage('test')">📝 Online Test</button>
+<button onclick="showPage('live')">🔴 Live Class</button>
+<button onclick="showPage('admin')">⚙️ Admin</button>
+</nav>
+
+<main class="container">
+
+<section id="home" class="page active">
+<div class="card">
 <h2>नमस्ते विद्यार्थी! 👋</h2>
-<p>आपकी पढ़ाई अब एक ही जगह।</p>
-<h2>📚 हमारे विषय</h2>
-<div class="grid">
-<div class="card">➗<b>गणित</b>अध्याय और प्रश्न</div>
-<div class="card">🔬<b>विज्ञान</b>नोट्स और वीडियो</div>
-<div class="card">🌍<b>सामाजिक विज्ञान</b>महत्वपूर्ण प्रश्न</div>
-<div class="card">📖<b>हिंदी</b>पाठ और लेखन</div>
-<div class="card">🔤<b>English</b>Grammar और पाठ</div>
-<div class="card">👩‍🏫<b>AI शिक्षक</b>आसान भाषा में पढ़ाई</div>
-<div class="card">📝<b>ऑनलाइन टेस्ट</b>अपना ज्ञान जाँचें</div>
-<div class="card">📺<b>लाइव क्लास</b>सीखें और सवाल पूछें</div>
+<h3>आपकी पढ़ाई अब एक ही जगह।</h3>
+<p>TOPPER BOARDS में आपका स्वागत है।</p>
+<button onclick="showPage('subjects')">पढ़ाई शुरू करें →</button>
 </div>
+
+<h2>हमारे विषय</h2>
+<div class="grid" id="homeSubjects"></div>
+
+<div class="card">
+<h2>🤖 AI शिक्षक</h2>
+<p>अपने शिक्षकों को देखें और पढ़ाई के बारे में जानें।</p>
+<button onclick="showPage('teachers')">सभी शिक्षक देखें</button>
+</div>
+
+<div class="card">
+<h2>📝 Online Test</h2>
+<p>अपना ज्ञान जाँचें और अभ्यास करें।</p>
+<button onclick="showPage('test')">टेस्ट शुरू करें</button>
+</div>
+</section>
+
+<section id="subjects" class="page">
+<h2>📚 हमारे विषय</h2>
+<div class="grid" id="subjectList"></div>
+</section>
+
+<section id="subjectDetail" class="page">
+<button onclick="showPage('subjects')">← वापस</button>
+<div class="card">
+<h2 id="subjectTitle"></h2>
+<p id="subjectDescription"></p>
+<h3>📖 अध्याय</h3>
+<div id="chapterList"></div>
+</div>
+<div class="card">
+<h3>📄 अध्ययन सामग्री</h3>
+<p>यहाँ Admin द्वारा अपलोड किए गए PDF और नोट्स दिखेंगे।</p>
+<div id="subjectFiles"></div>
+</div>
+<div class="card">
+<h3>🎥 वीडियो लेक्चर</h3>
+<div id="subjectVideos">अभी कोई वीडियो अपलोड नहीं है।</div>
+</div>
+</section>
+
+<section id="teachers" class="page">
+<h2>🤖 हमारे AI शिक्षक</h2>
+<p>TOPPER BOARDS के छह AI शिक्षक।</p>
+<div class="grid" id="teacherList"></div>
+</section>
+
+<section id="teacherDetail" class="page">
+<button onclick="showPage('teachers')">← सभी शिक्षक</button>
+<div class="card">
+<div class="avatar" id="teacherAvatar" style="font-size:65px"></div>
+<h2 id="teacherName"></h2>
+<p id="teacherSubject"></p>
+<p class="tag">AI Generated Teacher</p>
+<p id="teacherDescription"></p>
+</div>
+<div class="card">
+<h3>💬 शिक्षक से बातचीत</h3>
+<p class="small">यह अभी Demo Chat है। असली AI जवाब के लिए AI Backend जोड़ना होगा।</p>
+<div id="chatMessages"></div>
+<input id="chatInput" placeholder="अपना सवाल लिखें">
+<button onclick="sendTeacherMessage()">भेजें</button>
+</div>
+</section>
+
+<section id="test" class="page">
+<h2>📝 Online Test</h2>
+<div class="card">
+<label>विषय चुनें</label>
+<select id="testSubject" onchange="loadChapters()">
+<option value="">विषय चुनें</option>
+</select>
+
+<label>अध्याय चुनें</label>
+<select id="testChapter">
+<option value="">पहले विषय चुनें</option>
+</select>
+
+<button onclick="startTest()">टेस्ट शुरू करें</button>
+</div>
+<div id="testArea"></div>
+</section>
+
+<section id="live" class="page">
+<h2>🔴 Live Classroom</h2>
+<div class="card">
+<h3>Online Live Class</h3>
+<p>यहाँ लाइव कक्षाओं की सूची दिखाई जाएगी।</p>
+<p class="tag">Live Streaming Backend आवश्यक</p>
+<p>अभी कोई लाइव क्लास उपलब्ध नहीं है।</p>
+</div>
+<div class="card">
+<h3>📺 पुरानी कक्षाएँ</h3>
+<p>रिकॉर्ड किए गए वीडियो यहाँ दिखेंगे।</p>
+</div>
+</section>
+
+<section id="admin" class="page">
+<h2>⚙️ Admin Panel</h2>
+<div class="card">
+<h3>शिक्षक को विषय दें</h3>
+<select id="assignTeacher"></select>
+<select id="assignSubject"></select>
+<button onclick="assignSubjectToTeacher()">विषय निर्धारित करें</button>
+<div id="assignmentResult"></div>
+</div>
+
+<div class="card">
+<h3>📄 PDF / Notes अपलोड करें</h3>
+<select id="uploadSubject"></select>
+<input type="file" id="pdfUpload" accept=".pdf">
+<button onclick="uploadPDF()">PDF चुनें</button>
+<div id="pdfResult"></div>
+</div>
+
+<div class="card">
+<h3>🎥 वीडियो अपलोड करें</h3>
+<select id="videoSubject"></select>
+<input type="file" id="videoUpload" accept="video/*">
+<button onclick="uploadVideo()">वीडियो चुनें</button>
+<div id="videoResult"></div>
+</div>
+
+<div class="card">
+<h3>📢 Admin सूचना</h3>
+<textarea id="noticeText" placeholder="विद्यार्थियों के लिए सूचना लिखें"></textarea>
+<button onclick="publishNotice()">सूचना दिखाएँ</button>
+<div id="noticeResult"></div>
+</div>
+
+<div class="card">
+<h3>📋 शिक्षक विषय सूची</h3>
+<div id="adminTeacherList"></div>
+</div>
+
+<p class="small">Demo Admin Panel: यह अभी सुरक्षित Login या Server से जुड़ा नहीं है। अपलोड की गई सामग्री केवल इस ब्राउज़र के वर्तमान सत्र में उपलब्ध है।</p>
+</section>
+
 </main>
-<footer>TOPPER BOARDS © 2026</footer>
+
+<footer>
+TOPPER BOARDS © 2026–27<br>
+MP BOARD SPECIAL | CLASS 10
+</footer>
+
+<script>
+const subjects = [
+"गणित","विज्ञान","सामाजिक विज्ञान","हिंदी","English"
+];
+
+const chapters = {
+"गणित":["वास्तविक संख्याएँ","बहुपद","दो चर वाले रैखिक समीकरण","द्विघात समीकरण","समांतर श्रेढ़ियाँ"],
+"विज्ञान":["रासायनिक अभिक्रियाएँ","अम्ल, क्षार और लवण","धातु और अधातु","कार्बन और उसके यौगिक"],
+"सामाजिक विज्ञान":["भारत और समकालीन विश्व","राष्ट्रीय अर्थव्यवस्था","लोकतंत्र","संसाधन और विकास"],
+"हिंदी":["क्षितिज","कृतिका","व्याकरण","लेखन"],
+"English":["Grammar","Reading","Writing","Literature"]
+};
+
+const teachers = [
+{name:"आरव सर",role:"Sir",subject:"गणित",avatar:"👨🏻‍🏫",description:"गणित को सरल तरीके से समझाने वाले AI शिक्षक।"},
+{name:"विवेक सर",role:"Sir",subject:"विज्ञान",avatar:"👨🏻‍🏫",description:"विज्ञान के विषयों को उदाहरणों से समझाने वाले AI शिक्षक।"},
+{name:"अनन्या मैम",role:"Mam",subject:"हिंदी",avatar:"👩🏻‍🏫",description:"हिंदी पाठ और लेखन में सहायता करने वाली AI शिक्षिका।"},
+{name:"रिया मैम",role:"Mam",subject:"English",avatar:"👩🏻‍🏫",description:"English Grammar और Reading सिखाने वाली AI शिक्षिका।"},
+{name:"सिया मैम",role:"Mam",subject:"सामाजिक विज्ञान",avatar:"👩🏻‍🏫",description:"इतिहास, भूगोल और नागरिक शास्त्र समझाने वाली AI शिक्षिका।"},
+{name:"मीरा मैम",role:"Mam",subject:"गणित",avatar:"👩🏻‍🏫",description:"आसान उदाहरणों से गणित का अभ्यास कराने वाली AI शिक्षिका।"}
+];
+
+let currentTeacher = null;
+let currentSubject = "";
+let uploadedFiles = {};
+let teacherAssignments = {};
+let questions = [];
+let notice = "";
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
+function createSubjectCards(target){
+document.getElementById(target).innerHTML=subjects.map(s=>`
+<div class="card subject">
+<h3>${s}</h3>
+<button onclick="openSubject('${s}')">खोलें →</button>
+</div>`).join("");
+}
+
+function openSubject(subject){
+currentSubject=subject;
+document.getElementById("subjectTitle").innerText=subject;
+document.getElementById("subjectDescription").innerText=subject+" की पढ़ाई, अध्याय, नोट्स और वीडियो।";
+document.getElementById("chapterList").innerHTML=chapters[subject].map((c,i)=>`
+<div class="question">
+<strong>${i+1}. ${c}</strong>
+<button onclick="openChapterTest('${subject}',${i})">अभ्यास करें</button>
+</div>`).join("");
+renderFiles(subject);
+showPage("subjectDetail");
+}
+
+function openChapterTest(subject,index){
+document.getElementById("testSubject").value=subject;
+loadChapters();
+document.getElementById("testChapter").value=String(index);
+showPage("test");
+}
+
+function renderFiles(subject){
+let files=uploadedFiles[subject]||[];
+document.getElementById("subjectFiles").innerHTML=files.length?
+files.filter(f=>f.type==="pdf").map(f=>`<p>📄 ${f.name}</p>`).join(""):"अभी कोई PDF उपलब्ध नहीं है।";
+document.getElementById("subjectVideos").innerHTML=files.some(f=>f.type==="video")?
+files.filter(f=>f.type==="video").map(f=>`<p>🎥 ${f.name}</p>`).join(""):"अभी कोई वीडियो उपलब्ध नहीं है।";
+}
+
+function renderTeachers(){
+document.getElementById("teacherList").innerHTML=teachers.map((t,i)=>`
+<div class="card teacher">
+<div class="avatar">${t.avatar}</div>
+<h3>${t.name}</h3>
+<p>${t.role} | ${t.subject}</p>
+<p class="tag">AI Teacher</p>
+<button onclick="openTeacher(${i})">प्रोफाइल देखें</button>
+</div>`).join("");
+}
+
+function openTeacher(index){
+currentTeacher=teachers[index];
+document.getElementById("teacherAvatar").innerText=currentTeacher.avatar;
+document.getElementById("teacherName").innerText=currentTeacher.name;
+document.getElementById("teacherSubject").innerText="विषय: "+(teacherAssignments[currentTeacher.name]||currentTeacher.subject);
+document.getElementById("teacherDescription").innerText=currentTeacher.description;
+document.getElementById("chatMessages").innerHTML="<p>नमस्ते! मैं "+currentTeacher.name+" हूँ। अपना सवाल लिखिए।</p>";
+showPage("teacherDetail");
+}
+
+function sendTeacherMessage(){
+let input=document.getElementById("chatInput");
+let value=input.value.trim();
+if(!value)return;
+let box=document.getElementById("chatMessages");
+box.innerHTML+=`<p><b>आप:</b> ${escapeHTML(value)}</p>
+<p><b>${currentTeacher.name}:</b> यह Demo Chat है। असली AI उत्तर देने के लिए AI सेवा जोड़नी होगी।</p>`;
+input.value="";
+}
+
+function escapeHTML(str){
+return str.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function fillSelects(){
+["testSubject","assignSubject","uploadSubject","videoSubject"].forEach(id=>{
+document.getElementById(id).innerHTML=subjects.map(s=>`<option value="${s}">${s}</option>`).join("");
+});
+document.getElementById("assignTeacher").innerHTML=teachers.map(t=>`<option>${t.name}</option>`).join("");
+}
+
+function loadChapters(){
+let subject=document.getElementById("testSubject").value;
+document.getElementById("testChapter").innerHTML=(chapters[subject]||[]).map((c,i)=>`<option value="${i}">${c}</option>`).join("");
+}
+
+function startTest(){
+let subject=document.getElementById("testSubject").value;
+let index=document.getElementById("testChapter").value;
+if(!subject||index===""){alert("विषय और अध्याय चुनें।");return;}
+let chapter=chapters[subject][Number(index)];
+questions=getQuestions(subject,chapter);
+document.getElementById("testArea").innerHTML=`
+<div class="card">
+<h3>${subject} - ${chapter}</h3>
+<p>नीचे दिए गए प्रश्नों के सही उत्तर चुनें।</p>
+<form id="quizForm">
+${questions.map((q,i)=>`
+<div class="question">
+<b>${i+1}. ${q.q}</b>
+${q.options.map((o,j)=>`<label style="display:block;padding:7px"><input style="width:auto" type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}
+</div>`).join("")}
+<button type="submit">टेस्ट जमा करें</button>
+</form>
+<div id="quizResult"></div>
+</div>`;
+document.getElementById("quizForm").addEventListener("submit",function(e){
+e.preventDefault();
+let score=0;
+questions.forEach((q,i)=>{
+let chosen=document.querySelector(`input[name="q${i}"]:checked`);
+if(chosen&&Number(chosen.value)===q.answer)score++;
+});
+document.getElementById("quizResult").innerHTML=`
+<h2>आपका परिणाम: ${score}/${questions.length}</h2>
+<p>${score===questions.length?"बहुत बढ़िया!": "अच्छा प्रयास! फिर से अभ्यास करें।"}</p>
+${questions.map((q,i)=>`<p>${i+1}. सही उत्तर: ${q.options[q.answer]}</p>`).join("")}`;
+});
+});
+}
+
+function getQuestions(subject,chapter){
+if(subject==="गणित"&&chapter==="वास्तविक संख्याएँ")return[
+{q:"2 और 3 का लघुत्तम समापवर्त्य क्या है?",options:["5","6","9","1"],answer:1},
+{q:"सबसे छोटी अभाज्य संख्या कौन-सी है?",options:["1","2","3","0"],answer:1},
+{q:"12 और 18 का महत्तम समापवर्तक क्या है?",options:["2","3","6","9"],answer:2}
+];
+if(subject==="गणित"&&chapter==="बहुपद")return[
+{q:"x² + 2x + 1 की घात कितनी है?",options:["1","2","3","0"],answer:1},
+{q:"बहुपद में चर का सबसे बड़ा घात क्या कहलाता है?",options:["गुणांक","घात","शून्यक","पद"],answer:1}
+];
+return[
+{q:chapter+" का अध्ययन करने का सबसे अच्छा तरीका क्या है?",options:["बिना पढ़े उत्तर देना","अध्याय पढ़कर अभ्यास करना","पढ़ाई छोड़ना","केवल अनुमान लगाना"],answer:1},
+{q:"अध्याय के बाद क्या करना चाहिए?",options:["अभ्यास","कुछ नहीं","किताब बंद करके भूल जाना","केवल वीडियो देखना"],answer:0}
+];
+}
+
+function assignSubjectToTeacher(){
+let teacher=document.getElementById("assignTeacher").value;
+let subject=document.getElementById("assignSubject").value;
+teacherAssignments[teacher]=subject;
+document.getElementById("assignmentResult").innerText=teacher+" को "+subject+" विषय दिया गया।";
+renderAdminTeachers();
+}
+
+function renderAdminTeachers(){
+document.getElementById("adminTeacherList").innerHTML=teachers.map(t=>
+`<p>${t.name} — ${teacherAssignments[t.name]||t.subject}</p>`).join("");
+}
+
+function uploadPDF(){
+saveUpload("pdfUpload","uploadSubject","pdfResult","pdf");
+}
+
+function uploadVideo(){
+saveUpload("videoUpload","videoSubject","videoResult","video");
+}
+
+function saveUpload(fileId,subjectId,resultId,type){
+let file=document.getElementById(fileId).files[0];
+let subject=document.getElementById(subjectId).value;
+if(!file){alert("पहले फाइल चुनें।");return;}
+if(!uploadedFiles[subject])uploadedFiles[subject]=[];
+uploadedFiles[subject].push({name:file.name,type:type});
+document.getElementById(resultId).innerText=file.name+" चुनी गई। यह अभी केवल इस ब्राउज़र के Demo में दर्ज है।";
+}
+
+function publishNotice(){
+notice=document.getElementById("noticeText").value.trim();
+document.getElementById("noticeResult").innerText=notice?"सूचना Demo में तैयार है: "+notice:"पहले सूचना लिखें।";
+}
+
+createSubjectCards("homeSubjects");
+createSubjectCards("subjectList");
+renderTeachers();
+fillSelects();
+renderAdminTeachers();
+
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js").catch(()=>{});
+});
+}
+</script>
 </body>
   </html>
